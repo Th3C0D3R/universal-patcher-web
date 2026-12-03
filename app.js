@@ -4,6 +4,10 @@ const filenameInput = document.getElementById("filename-input");
 const patchSelect = document.getElementById("patch-select");
 const patchHint = document.getElementById("patch-hint");
 const supportedVersion = document.getElementById("supported-version");
+const noteBox = document.getElementById("note-box");
+const noteLabel = document.getElementById("note-label");
+const noteText = document.getElementById("note-text");
+const noteLink = document.getElementById("note-link");
 const patchSupportList = document.getElementById("patch-support-list");
 const selectedFileName = document.getElementById("file-name");
 const dryRunInput = document.getElementById("dry-run");
@@ -86,7 +90,15 @@ const Patches = {
 			]
 		],
 		"minSupported": "6.42.63",
-		"maxSupported": "6.43.19"
+		"maxSupported": "6.43.19",
+		"note": {
+			"text": "If this is your first time using the IDM patcher, run the desktop patcher (Python script or EXE) first to update the Windows registry. The web patcher only modifies the executable.",
+			"level": "warning",
+			"link": {
+				"href": "https://github.com/Th3C0D3R/IDM-Unlock-Script",
+				"label": "IDM desktop patcher on GitHub"
+			}
+		}
 	}
 	,
 	"WinRAR.exe": {
@@ -97,8 +109,16 @@ const Patches = {
 			]
 		],
 		"minSupported": "7.23",
-		"maxSupported": "7.23"
+		"maxSupported": "7.23",
+		"note": { "text": "", "level": "info" }
 	}
+};
+
+const noteLevelLabels = {
+	info: "Info",
+	warning: "Warning",
+	important: "Important",
+	fatal: "Fatal",
 };
 
 for (const [patchName, patchSet] of Object.entries(Patches)) {
@@ -129,6 +149,21 @@ function findPatchForFile(fileName) {
 function updateSelectedPatch(patchName, matchedFile) {
 	const patchSet = Patches[patchName];
 	supportedVersion.textContent = `${patchSet.minSupported} – ${patchSet.maxSupported}`;
+	const note = patchSet.note;
+	const text = note?.text?.trim() ?? "";
+	const level = Object.hasOwn(noteLevelLabels, note?.level) ? note.level : "info";
+	const link = note?.link;
+	noteLabel.textContent = `Note · ${noteLevelLabels[level]}`;
+	noteText.textContent = text;
+	noteLink.textContent = link?.label ?? "";
+	noteLink.hidden = !link;
+	if (link) {
+		noteLink.href = link.href;
+	} else {
+		noteLink.removeAttribute("href");
+	}
+	noteBox.dataset.level = level;
+	noteBox.hidden = !text;
 	patchHint.textContent = matchedFile
 		? `Matched ${matchedFile} to the ${patchName} patch set.`
 		: `The ${patchName} patch set will be used.`;

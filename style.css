@@ -270,13 +270,27 @@ h2 {
 }
 
 .supported-box {
+  --box-color: 139, 219, 189;
   display: grid;
   gap: 5px;
   padding: 12px 14px;
-  border: 1px solid rgba(139, 219, 189, 0.17);
+  border: 1px solid rgba(var(--box-color), 0.17);
   border-radius: 9px;
-  background: rgba(139, 219, 189, 0.045);
+  background: rgba(var(--box-color), 0.045);
   animation: reveal 220ms ease both;
+}
+
+.note-box[hidden] {
+  display: none;
+}
+
+.note-box[data-level="warning"] {
+  --box-color: 245, 193, 103;
+}
+
+.note-box[data-level="important"],
+.note-box[data-level="fatal"] {
+  --box-color: 255, 145, 145;
 }
 
 .supported-label {
@@ -285,10 +299,23 @@ h2 {
 }
 
 .supported-box strong {
-  color: var(--accent);
+  color: rgb(var(--box-color));
   font-family: Consolas, "Courier New", monospace;
   font-size: 0.78rem;
   font-weight: 600;
+}
+
+.note-box strong {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.note-box a {
+  justify-self: start;
+  color: rgb(var(--box-color));
+  font-size: 0.78rem;
+  text-underline-offset: 0.18em;
 }
 
 .performance-notice {

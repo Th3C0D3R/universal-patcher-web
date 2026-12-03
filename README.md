@@ -34,5 +34,6 @@ Live demo: https://dev.th3.ovh/universal-patcher-web/
 ## Notes
 
 - Add or update patch sets in the `Patches` object in `app.js`; the selector is generated from its keys.
+- Set a patch set's `note` to an object such as `{ text: "Your note", level: "warning" }`. Use `info` for green, `warning` for amber, and `important` or `fatal` for red. An empty note stays hidden.
 - This project is designed as a static GitHub Pages / browser-hosted app.
 - All patching is performed locally in the browser.
